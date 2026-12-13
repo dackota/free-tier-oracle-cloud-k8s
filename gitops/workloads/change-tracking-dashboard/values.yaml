@@ -36,7 +36,7 @@ generic-app-chart:
     # config:best-practices) failed to write one and errored the whole
     # pin-dependencies branch.
     repository: ghcr.io/dackota/change-tracking-dashboard
-    tag: "0.20.10@sha256:8e9a935ab311228d2ab10dab413315325a175eadca9b74aad762106b329c4fe1"
+    tag: "0.20.24@sha256:0261374fcd29eed848b3cd56cf6c727fcf6d059c558c24a2c0cd78a598968984"
 
   # The app process runs as uid/gid 65534 ("nobody"), as the bespoke chart
   # hardcoded; generic-app-chart's own default is 10001. Setting these (with
