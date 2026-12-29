@@ -1,0 +1,13 @@
+apiVersion: v2
+name: session-runner-web
+description: >-
+  session-runner-web, a static single-page app served by unprivileged nginx at
+  rpg.dackota.com. A thin OCI dependency on the published generic-app-chart,
+  with the same app-owned routing/TLS model as resume-website. Stateless: no
+  PVC, no Secret, no config beyond the image itself.
+type: application
+version: 0.1.0
+dependencies:
+  - name: generic-app-chart
+    version: 3.0.0
+    repository: oci://ghcr.io/dackota/charts

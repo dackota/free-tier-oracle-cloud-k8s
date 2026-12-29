@@ -1,0 +1,57 @@
+# session-runner-web: a static single-page app at rpg.dackota.com, set up like
+# resume-website. The page itself holds no data. Each browser reads and writes
+# its owner's GitHub repo directly, with a key that stays in that browser, so
+# nothing here needs a Secret, a volume or a login in front of it.
+generic-app-chart:
+  # Keeps every rendered resource named "session-runner-web" instead of the
+  # chart's default "session-runner-web-generic-app-chart".
+  fullnameOverride: session-runner-web
+
+  image:
+    # Published by a v* tag on dackota/session-runner-web. Renovate keeps this
+    # line current and pins the digest once 0.1.0 exists.
+    repository: ghcr.io/dackota/session-runner-web
+    tag: "0.1.0"
+
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+  service:
+    ports:
+      - name: http
+        port: 8080
+        targetPort: 8080
+        protocol: TCP
+
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+    periodSeconds: 15
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+    periodSeconds: 10
+
+  # rpg.dackota.com must resolve to the Traefik load balancer, or cert-manager's
+  # HTTP-01 challenge fails and backs off. The Gateway serves its
+  # self-signed cert for this host until session-runner-web-tls is also listed
+  # in gitops/platform/traefik/values.yaml. Do that only once the Certificate
+  # here is Ready: one bad ref takes TLS down for every host.
+  routing:
+    enabled: true
+    hostnames:
+      - rpg.dackota.com
+    gateway:
+      name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure
+    tls:
+      issuerRef:
+        name: letsencrypt-prod
