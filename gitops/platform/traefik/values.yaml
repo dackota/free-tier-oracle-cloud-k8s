@@ -61,6 +61,9 @@ traefik:
       #                                            generic-app-chart, so its Certificate renders in
       #                                            its own namespace; cross-namespace per ADR 0001,
       #                                            hence the explicit `namespace` below)
+      #   - session-runner-web-tls (ns session-runner-web) -> rpg.<baseDomain>
+      #                                            (session-runner-web, set up the same way as
+      #                                            resume-website)
       #
       # NOTE: the old `traefik-gateway-tls` Secret (this `traefik` namespace)
       # is now orphaned by the R32 migration above — cert-manager does not
@@ -117,6 +120,9 @@ traefik:
           - kind: Secret
             name: resume-website-tls
             namespace: resume-website
+          - kind: Secret
+            name: session-runner-web-tls
+            namespace: session-runner-web
   # The classic flexible OCI LB (10 Mbps free-tier cap) proxied every
   # connection, so the source address arriving in-cluster was the LB's, not
   # the visitor's — and because Traefik terminates TLS itself (the websecure
