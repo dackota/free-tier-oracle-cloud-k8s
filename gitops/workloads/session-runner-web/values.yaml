@@ -11,7 +11,7 @@ generic-app-chart:
     # Published by a v* tag on dackota/session-runner-web. Renovate keeps this
     # line current and pins the digest once 0.1.0 exists.
     repository: ghcr.io/dackota/session-runner-web
-    tag: "0.1.0"
+    tag: "0.1.0@sha256:6a57a973df09923596a8029cde2196ec2c8c33b131a3ae244fc9a5d6d1f831f1"
 
   resources:
     requests:
